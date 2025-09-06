@@ -69,6 +69,7 @@ async def get_orders(
         orders_response: list[OrderPublicSchema] = []
         for order in db_orders:
             if status is None or order.status == status:
+                # TODO: remove fetching order items
                 db_order_items = await find_order_items_by_order_id(order.id, session)
                 orders_response.append(build_order_public_schema(order, db_order_items))
 

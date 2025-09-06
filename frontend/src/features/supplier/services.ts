@@ -23,6 +23,22 @@ export async function fetchSuppliers(
   );
 }
 
+export async function updateSupplier(
+  supplier: Supplier,
+  id: SupplierResponse["id"],
+): Promise<SupplierResponse> {
+  return await apiClient<SupplierResponse>(`${suppliers}/${id}`, {
+    requestInit: {
+      body: JSON.stringify(supplier),
+      headers: {
+        "Content-Type": "application/json",
+      },
+      method: "PATCH",
+    },
+    errorMessage: "Failed to update supplier",
+  });
+}
+
 export async function postSupplier(
   supplier: Supplier,
 ): Promise<BaseAPIResponse> {

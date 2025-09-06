@@ -2,6 +2,7 @@ export * from "./accordion";
 export * from "./button";
 export * from "./card";
 export { DataTable } from "./data-table";
+export * from "./dialog";
 export * from "./dropdown-menu";
 export { Input } from "./input";
 export { Label } from "./label";
