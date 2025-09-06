@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi_pagination import Page, Params, paginate, set_page, set_params
 from pydantic import PositiveInt
 from sqlalchemy import select
@@ -71,7 +71,16 @@ async def update_supplier_by_id(
     await session.commit()
     await session.refresh(db_supplier)
 
-    return db_supplier
+    try:
+        await session.commit()
+        await session.refresh(db_supplier)
+        return db_supplier
+    except BaseException as e:
+        print(e)
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=SupplierResponseMsg.supplier_credentials_must_be_unique,
+        )
 
 
 @router.delete("/suppliers/{id}")
