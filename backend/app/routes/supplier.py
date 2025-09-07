@@ -58,7 +58,7 @@ async def create_supplier(
     return {"message": SupplierResponseMsg.supplier_created}
 
 
-@router.patch("/suppliers/{id}", response_model=SupplierSchema)
+@router.put("/suppliers/{id}", response_model=SupplierSchema)
 async def update_supplier_by_id(
     id: int,
     supplier: UpdateSupplierSchema,
@@ -79,7 +79,7 @@ async def update_supplier_by_id(
         print(e)
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=SupplierResponseMsg.supplier_credentials_must_be_unique,
+            detail=SupplierResponseMsg.failed_to_update_supplier,
         )
 
 
