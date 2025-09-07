@@ -1,3 +1,5 @@
+"use client";
+
 import { ROUTES } from "@/app/lib";
 import { Button } from "@/components/ui";
 import { SupplierResponse } from "@/features/supplier";

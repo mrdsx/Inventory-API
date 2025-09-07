@@ -3,6 +3,7 @@ import { GoBackBtn, PageHeading } from "@/components";
 import { fetchSupplierById } from "@/features/supplier";
 import { ChevronRight, Mail, UserRound } from "lucide-react";
 import { Suspense } from "react";
+import { UpdateSupplierDialog } from "../components";
 import { SupplierInfoSkeleton } from "./components/SupplierInfoSkeleton";
 
 export default async function SupplierPage({
@@ -17,7 +18,9 @@ export default async function SupplierPage({
     <>
       <GoBackBtn href={ROUTES.workspace.suppliers.root} />
       <div className="space-y-2">
-        <PageHeading>Supplier's info</PageHeading>
+        <PageHeading className="flex gap-2">
+          Supplier's info <UpdateSupplierDialog supplier={supplier} />
+        </PageHeading>
         <Suspense fallback={<SupplierInfoSkeleton />}>
           <div className="card bg-card grid gap-1">
             <div className="flex items-center gap-2">
