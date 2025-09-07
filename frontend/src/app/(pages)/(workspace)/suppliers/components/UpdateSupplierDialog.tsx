@@ -34,15 +34,13 @@ export function UpdateSupplierDialog({
 
   async function handleSubmit() {
     await handleAPIFetch(async () => {
-      if (nameInputRef.current === null || emailInputRef.current === null)
-        return;
+      if (!nameInputRef.current || !emailInputRef.current) return;
 
       const newSupplier: Supplier = {
         name: nameInputRef.current.value,
         contact_email: emailInputRef.current.value,
       };
       await updateSupplier(newSupplier, supplier.id);
-
       window.location.reload();
     });
   }

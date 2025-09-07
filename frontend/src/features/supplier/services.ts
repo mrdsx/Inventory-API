@@ -33,7 +33,7 @@ export async function updateSupplier(
       headers: {
         "Content-Type": "application/json",
       },
-      method: "PATCH",
+      method: "PUT",
     },
     errorMessage: "Failed to update supplier",
   });
