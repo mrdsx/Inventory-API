@@ -3,8 +3,7 @@ import { GoBackBtn, PageHeading } from "@/components";
 import { fetchSupplierById } from "@/features/supplier";
 import { ChevronRight, Mail, UserRound } from "lucide-react";
 import { Suspense } from "react";
-import { UpdateSupplierDialog } from "../components";
-import { SupplierInfoSkeleton } from "./components/SupplierInfoSkeleton";
+import { SupplierInfoSkeleton, UpdateSupplierDialog } from "./components";
 
 export default async function SupplierPage({
   params,

@@ -1,10 +1,6 @@
 import { SupplierResponse } from "@/features/supplier";
 import { ColumnDef } from "@tanstack/react-table";
-import {
-  DeleteSupplierAlertDialog,
-  UpdateSupplierDialog,
-  ViewSupplierBtn,
-} from "./components";
+import { DeleteSupplierAlertDialog, ViewSupplierBtn } from "./components";
 
 export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
   {
@@ -18,12 +14,6 @@ export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
   {
     accessorKey: "contact_email",
     header: "Contact Email",
-  },
-  {
-    id: "update",
-    enableHiding: false,
-    size: 10,
-    cell: ({ row }) => <UpdateSupplierDialog supplier={row.original} />,
   },
   {
     id: "actions",
