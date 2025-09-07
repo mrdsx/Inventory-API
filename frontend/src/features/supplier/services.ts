@@ -7,7 +7,20 @@ import {
 
 const { suppliers } = ENDPOINTS;
 
-export async function fetchSupplierById(id: number): Promise<SupplierResponse> {
+export async function deleteSupplierById(
+  id: SupplierResponse["id"],
+): Promise<BaseAPIResponse> {
+  return await apiClient<BaseAPIResponse>(`${suppliers}/${id}`, {
+    requestInit: {
+      method: "DELETE",
+    },
+    errorMessage: "Failed to delete supplier",
+  });
+}
+
+export async function fetchSupplierById(
+  id: SupplierResponse["id"],
+): Promise<SupplierResponse> {
   return await apiClient<SupplierResponse>(`${suppliers}/${id}`, {
     errorMessage: "Failed to fetch supplier",
   });
@@ -23,6 +36,21 @@ export async function fetchSuppliers(
   );
 }
 
+export async function postSupplier(
+  supplier: Supplier,
+): Promise<BaseAPIResponse> {
+  return await apiClient<BaseAPIResponse>(suppliers, {
+    requestInit: {
+      body: JSON.stringify(supplier),
+      headers: {
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+    },
+    errorMessage: "Failed to create supplier",
+  });
+}
+
 export async function updateSupplier(
   supplier: Supplier,
   id: SupplierResponse["id"],
@@ -36,20 +64,5 @@ export async function updateSupplier(
       method: "PUT",
     },
     errorMessage: "Failed to update supplier",
-  });
-}
-
-export async function postSupplier(
-  supplier: Supplier,
-): Promise<BaseAPIResponse> {
-  return await apiClient<BaseAPIResponse>(suppliers, {
-    requestInit: {
-      body: JSON.stringify(supplier),
-      headers: {
-        "Content-Type": "application/json",
-      },
-      method: "POST",
-    },
-    errorMessage: "Failed to create supplier",
   });
 }

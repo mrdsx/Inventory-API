@@ -4,6 +4,7 @@ import {
   SupplierActionsDropdownMenu,
   UpdateSupplierDialog,
 } from "./components";
+import { DeleteSupplierAlertDialog } from "./components/DeleteSupplierAlertDialog";
 
 export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
   {
@@ -29,5 +30,11 @@ export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
     enableHiding: false,
     size: 10,
     cell: ({ row }) => <SupplierActionsDropdownMenu supplier={row.original} />,
+  },
+  {
+    id: "delete",
+    enableHiding: false,
+    size: 10,
+    cell: ({ row }) => <DeleteSupplierAlertDialog supplier={row.original} />,
   },
 ] as const;

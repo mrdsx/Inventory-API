@@ -1,4 +1,5 @@
 export * from "./accordion";
+export * from "./alert-dialog";
 export * from "./button";
 export * from "./card";
 export { DataTable } from "./data-table";
