@@ -1,7 +1,9 @@
 import { SupplierResponse } from "@/features/supplier";
 import { ColumnDef } from "@tanstack/react-table";
-import { SupplierActionsDropdownMenu } from "./components/SupplierActionsDropdownMenu";
-import { UpdateSupplierDialog } from "./components/UpdateSupplierDialog";
+import {
+  SupplierActionsDropdownMenu,
+  UpdateSupplierDialog,
+} from "./components";
 
 export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
   {

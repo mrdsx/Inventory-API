@@ -68,8 +68,6 @@ async def update_supplier_by_id(
     for key, value in supplier.model_dump().items():
         if value is not None:
             setattr(db_supplier, key, value)
-    await session.commit()
-    await session.refresh(db_supplier)
 
     try:
         await session.commit()
