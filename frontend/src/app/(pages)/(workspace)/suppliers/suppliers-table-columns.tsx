@@ -1,10 +1,10 @@
 import { SupplierResponse } from "@/features/supplier";
 import { ColumnDef } from "@tanstack/react-table";
 import {
-  SupplierActionsDropdownMenu,
+  DeleteSupplierAlertDialog,
   UpdateSupplierDialog,
+  ViewSupplierBtn,
 } from "./components";
-import { DeleteSupplierAlertDialog } from "./components/DeleteSupplierAlertDialog";
 
 export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
   {
@@ -29,7 +29,7 @@ export const SUPPLIERS_TABLE_COLUMNS: ColumnDef<SupplierResponse>[] = [
     id: "actions",
     enableHiding: false,
     size: 10,
-    cell: ({ row }) => <SupplierActionsDropdownMenu supplier={row.original} />,
+    cell: ({ row }) => <ViewSupplierBtn supplier={row.original} />,
   },
   {
     id: "delete",
